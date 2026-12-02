@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>IndiaTube — Watch, Share & Create</title>
+<style>
+:root{--bg:#090909;--panel:#171717;--panel2:#222;--text:#f5f5f5;--muted:#aaa;--red:#ff2020;--line:#292929}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
+button,input{font:inherit}button{cursor:pointer;border:0;color:inherit}
+.topbar{height:66px;position:sticky;top:0;z-index:20;background:#090909ee;backdrop-filter:blur(12px);display:flex;align-items:center;gap:18px;padding:0 22px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:9px;font-size:22px;font-weight:800;white-space:nowrap}.brandmark{width:34px;height:25px;background:var(--red);border-radius:7px;display:grid;place-items:center}.brandmark:after{content:"";border-left:10px solid white;border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
+.search{display:flex;max-width:570px;flex:1;margin:auto}.search input{width:100%;background:#111;border:1px solid #393939;border-radius:22px 0 0 22px;padding:12px 17px;color:white;outline:none}.search button{background:#252525;border:1px solid #393939;border-left:0;border-radius:0 22px 22px 0;padding:0 20px}
+.top-actions{display:flex;gap:8px}.iconbtn,.pill{background:transparent;border-radius:22px;padding:10px 13px}.iconbtn:hover,.pill:hover{background:#252525}.signin{background:transparent;color:#ff7777;border:1px solid #555;border-radius:22px;padding:9px 15px}
+.layout{display:flex}.sidebar{width:215px;position:fixed;top:66px;bottom:0;padding:18px 12px;border-right:1px solid var(--line);overflow:auto}.navitem{width:100%;display:flex;align-items:center;gap:17px;padding:13px 14px;border-radius:10px;background:transparent;text-align:left;color:#eee;margin-bottom:4px}.navitem:hover,.navitem.active{background:#242424}.navitem .ico{width:22px;text-align:center;font-size:19px}.side-sep{height:1px;background:var(--line);margin:14px 4px}.main{margin-left:215px;width:calc(100% - 215px);padding:18px 24px 90px}.chips{display:flex;gap:10px;overflow:auto;padding:2px 0 18px;scrollbar-width:none}.chip{background:#242424;padding:9px 16px;border-radius:9px;white-space:nowrap}.chip.active{background:#f2f2f2;color:#111}
+.section-title{font-size:20px;font-weight:750;margin:12px 0}.shorts-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:25px}.short-card{height:185px;border-radius:13px;overflow:hidden;position:relative;background:linear-gradient(145deg,#5a2445,#17172d);display:flex;align-items:center;justify-content:center}.short-card:nth-child(2){background:linear-gradient(145deg,#1d594c,#15212b)}.short-card:nth-child(3){background:linear-gradient(145deg,#62421e,#291c36)}.short-card:nth-child(4){background:linear-gradient(145deg,#234b70,#261b3b)}.short-card .big{font-size:55px}.short-card strong{position:absolute;bottom:12px;left:12px;right:12px;font-size:14px;text-shadow:0 2px 5px #000}
+.video-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 17px}.video-card{min-width:0;cursor:pointer}.thumb{height:180px;border-radius:13px;background:linear-gradient(135deg,#234b43,#15202b);display:grid;place-items:center;position:relative;overflow:hidden}.thumb .art{font-size:65px;filter:drop-shadow(0 4px 5px #0005)}.duration{position:absolute;right:9px;bottom:9px;background:#000c;padding:4px 6px;border-radius:5px;font-size:12px}.video-info{display:flex;gap:11px;padding-top:11px}.avatar{width:38px;height:38px;flex:0 0 38px;border-radius:50%;background:#333;display:grid;place-items:center;font-weight:bold;color:#fff}.video-title{font-size:15px;font-weight:700;line-height:1.35;margin:0 0 6px}.meta{font-size:13px;color:var(--muted);line-height:1.5}.more{margin-left:auto;background:none;color:#aaa}
+.page{display:none}.page.active{display:block}.empty{text-align:center;color:var(--muted);padding:70px 15px}.empty .big{font-size:48px;margin-bottom:12px}.primary{background:var(--red);color:white;padding:11px 18px;border-radius:22px;font-weight:700}.secondary{background:#292929;padding:10px 16px;border-radius:20px}
+.mobile-nav{display:none}.modal-backdrop{position:fixed;inset:0;background:#000b;z-index:50;display:none;align-items:center;justify-content:center;padding:18px}.modal-backdrop.show{display:flex}.modal{width:min(520px,100%);background:#171717;border:1px solid #383838;border-radius:18px;padding:22px;max-height:90vh;overflow:auto}.modal h2{margin:0 0 16px}.field{display:block;width:100%;margin:10px 0;padding:13px;border-radius:9px;border:1px solid #444;background:#0e0e0e;color:white}.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:16px}.watch-player{height:260px;border-radius:12px;background:#151515;display:grid;place-items:center;font-size:65px;margin-bottom:15px}.watch-actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.smallnote{font-size:12px;color:#aaa;line-height:1.5}.upload-drop{border:1px dashed #666;border-radius:12px;padding:25px;text-align:center;margin:12px 0}
+@media(max-width:1000px){.video-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.shorts-row{grid-template-columns:repeat(2,minmax(0,1fr))}.sidebar{width:75px}.sidebar .label,.sidebar .side-sep,.sidebar .sideheading{display:none}.navitem{justify-content:center;padding:14px 5px}.main{margin-left:75px;width:calc(100% - 75px)}}
+@media(max-width:650px){.topbar{height:58px;padding:0 12px;gap:10px}.brand{font-size:19px}.search{max-width:none}.search input{min-width:0;padding:10px}.search button{padding:0 12px}.top-actions .iconbtn{display:none}.sidebar{display:none}.main{margin:0;width:100%;padding:13px 12px 85px}.video-grid{grid-template-columns:1fr;gap:22px}.thumb{height:210px}.shorts-row{grid-template-columns:repeat(2,minmax(0,1fr))}.short-card{height:155px}.mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:#111;border-top:1px solid #333;z-index:25;justify-content:space-around;padding:7px 2px calc(7px + env(safe-area-inset-bottom))}.mobile-nav button{background:none;color:#ccc;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px}.mobile-nav span{font-size:19px}.signin{padding:8px 10px;font-size:12px}.topbar .brandmark{width:29px;height:22px}.watch-player{height:210px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brandmark"></span><span>IndiaTube</span></div>
+  <form class="search" id="searchForm"><input id="searchInput" placeholder="Search videos..." aria-label="Search videos"><button aria-label="Search">⌕</button></form>
+  <div class="top-actions"><button class="iconbtn" onclick="openUpload()">＋ Upload</button><button class="iconbtn" onclick="showPage('history')">◷</button><button class="signin" id="accountButton" onclick="openAccount()">Sign in</button></div>
+</header>
+<div class="layout">
+<aside class="sidebar">
+  <button class="navitem active" data-page="home" onclick="showPage('home')"><span class="ico">⌂</span><span class="label">Home</span></button>
+  <button class="navitem" data-page="shorts" onclick="showPage('shorts')"><span class="ico">▣</span><span class="label">Shorts</span></button>
+  <button class="navitem" data-page="subscriptions" onclick="showPage('subscriptions')"><span class="ico">▤</span><span class="label">Subscriptions</span></button>
+  <div class="side-sep"></div>
+  <button class="navitem" data-page="history" onclick="showPage('history')"><span class="ico">◷</span><span class="label">History</span></button>
+  <button class="navitem" data-page="liked" onclick="showPage('liked')"><span class="ico">♡</span><span class="label">Liked videos</span></button>
+  <button class="navitem" data-page="watchlater" onclick="showPage('watchlater')"><span class="ico">▣</span><span class="label">Watch later</span></button>
+  <div class="side-sep"></div>
+  <button class="navitem" onclick="openAccount()"><span class="ico">＋</span><span class="label">Create your channel</span></button>
+</aside>
+<main class="main">
+  <section class="page active" id="page-home">
+    <div class="chips"><button class="chip active" onclick="filterCategory('All',this)">All</button><button class="chip" onclick="filterCategory('Music',this)">Music</button><button class="chip" onclick="filterCategory('Gaming',this)">Gaming</button><button class="chip" onclick="filterCategory('News',this)">News</button><button class="chip" onclick="filterCategory('Live',this)">Live</button><button class="chip" onclick="filterCategory('Education',this)">Education</button><button class="chip" onclick="filterCategory('Sports',this)">Sports</button></div>
+    <h3 class="section-title">Shorts</h3>
+    <div class="shorts-row">
+      <div class="short-card" onclick="showPage('shorts')"><span class="big">🎮</span><strong>Gaming moments</strong></div>
+      <div class="short-card" onclick="showPage('shorts')"><span class="big">🎵</span><strong>Music shorts</strong></div>
+      <div class="short-card" onclick="showPage('shorts')"><span class="big">🚗</span><strong>Cool cars</strong></div>
+      <div class="short-card" onclick="showPage('shorts')"><span class="big">🌄</span><strong>Explore India</strong></div>
+    </div>
+    <h3 class="section-title">Recommended videos</h3><div class="video-grid" id="homeVideos"></div>
+  </section>
+  <section class="page" id="page-shorts"><h2 class="section-title">Shorts</h2><div class="shorts-row"><div class="short-card"><span class="big">🎮</span><strong>Gaming moments</strong></div><div class="short-card"><span class="big">🎵</span><strong>Music shorts</strong></div><div class="short-card"><span class="big">🚗</span><strong>Cool cars</strong></div><div class="short-card"><span class="big">🌄</span><strong>Explore India</strong></div></div><p class="smallnote">Sample Shorts layout. Real short-video playback and uploads need a connected video backend.</p></section>
+  <section class="page" id="page-subscriptions"><div class="empty"><div class="big">▤</div><h2>Subscriptions</h2><p>Sign in and subscribe to channels to see their latest videos here.</p><button class="primary" onclick="openAccount()">Sign in</button></div></section>
+  <section class="page" id="page-history"><h2 class="section-title">Watch history</h2><div class="video-grid" id="historyVideos"></div></section>
+  <section class="page" id="page-liked"><h2 class="section-title">Liked videos</h2><div class="video-grid" id="likedVideos"></div></section>
+  <section class="page" id="page-watchlater"><h2 class="section-title">Watch later</h2><div class="video-grid" id="laterVideos"></div></section>
+  <section class="page" id="page-you"><div class="empty"><div class="big">👤</div><h2>Your IndiaTube</h2><p id="profileText">Sign in to create your channel and manage your videos.</p><button class="primary" onclick="openAccount()">Create channel / Sign in</button></div></section>
+</main>
+</div>
+<nav class="mobile-nav">
+ <button onclick="showPage('home')"><span>⌂</span>Home</button><button onclick="showPage('shorts')"><span>▣</span>Shorts</button><button onclick="openUpload()"><span>＋</span>Create</button><button onclick="showPage('subscriptions')"><span>▤</span>Subscriptions</button><button onclick="showPage('you')"><span>👤</span>You</button>
+</nav>
+<div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this)closeModal()"><div class="modal" id="modalContent"></div></div>
+<script>
+const sampleVideos=[
+ {id:1,title:'Amazing places to explore in India',channel:'Travel World',views:'125K views',age:'2 days ago',duration:'12:48',icon:'🏞️',color:'#245b49',category:'Travel'},
+ {id:2,title:'The ultimate gaming highlights',channel:'Pro Gamer',views:'84K views',age:'1 day ago',duration:'08:21',icon:'🎮',color:'#49316f',category:'Gaming'},
+ {id:3,title:'Easy recipes you can make at home',channel:'Food Corner',views:'32K views',age:'5 hours ago',duration:'06:15',icon:'🍲',color:'#80502a',category:'Food'},
+ {id:4,title:'Learn something new every day',channel:'Study Point',views:'18K views',age:'3 days ago',duration:'09:40',icon:'📚',color:'#31566f',category:'Education'},
+ {id:5,title:'Best music mix — relax and enjoy',channel:'Music Beats',views:'210K views',age:'1 week ago',duration:'22:05',icon:'🎧',color:'#71334c',category:'Music'},
+ {id:6,title:'Top football skills and goals',channel:'Sports Hub',views:'67K views',age:'4 days ago',duration:'10:12',icon:'⚽',color:'#32623b',category:'Sports'}
+];
+const get=(key)=>JSON.parse(localStorage.getItem('it_'+key)||'[]');
+const set=(key,val)=>localStorage.setItem('it_'+key,JSON.stringify(val));
+let currentVideo=null;
+function card(v){return `<article class="video-card" onclick="watchVideo(${v.id})"><div class="thumb" style="background:linear-gradient(135deg,${v.color},#151515)"><span class="art">${v.icon}</span><span class="duration">${v.duration}</span></div><div class="video-info"><div class="avatar">${v.channel.charAt(0)}</div><div><p class="video-title">${escapeHtml(v.title)}</p><div class="meta">${escapeHtml(v.channel)}<br>${v.views} · ${v.age}</div></div><button class="more" onclick="event.stopPropagation();videoMenu(${v.id})">⋮</button></div></article>`}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){document.getElementById('homeVideos').innerHTML=sampleVideos.map(card).join('');renderSaved('history','historyVideos');renderSaved('liked','likedVideos');renderSaved('later','laterVideos')}
+function renderSaved(key,id){let ids=get(key);let list=ids.map(i=>sampleVideos.find(v=>v.id===i)).filter(Boolean);document.getElementById(id).innerHTML=list.length?list.map(card).join(''):'<div class="empty"><div class="big">◷</div><p>Nothing here yet.</p></div>'}
+function showPage(name){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));let target=document.getElementById('page-'+name)||document.getElementById('page-home');target.classList.add('active');document.querySelectorAll('.navitem').forEach(b=>b.classList.toggle('active',b.dataset.page===name));if(name==='you'&&!localStorage.getItem('it_user'))document.getElementById('profileText').textContent='Sign in to create your channel and manage your videos.';renderSaved('history','historyVideos');renderSaved('liked','likedVideos');renderSaved('later','laterVideos')}
+function filterCategory(category,btn){document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));btn.classList.add('active');let filtered=category==='All'?sampleVideos:sampleVideos.filter(v=>v.category.toLowerCase()===category.toLowerCase());document.getElementById('homeVideos').innerHTML=filtered.length?filtered.map(card).join(''):'<p class="meta">No sample videos in this category yet.</p>'}
+function watchVideo(id){currentVideo=sampleVideos.find(v=>v.id===id);if(!currentVideo)return;let h=get('history');set('history',[id,...h.filter(x=>x!==id)].slice(0,50));openModal(`<div class="watch-player" style="background:linear-gradient(135deg,${currentVideo.color},#111)">${currentVideo.icon}</div><h2>${escapeHtml(currentVideo.title)}</h2><div class="meta">${escapeHtml(currentVideo.channel)} · ${currentVideo.views}</div><div class="watch-actions"><button class="secondary" onclick="toggleSaved('liked')">♡ Like</button><button class="secondary" onclick="toggleSaved('later')">▣ Watch later</button><button class="secondary" onclick="shareVideo()">↗ Share</button></div><p class="smallnote">This is a preview player for the starter website. Connect a video hosting backend to stream real uploaded videos.</p><div class="modal-actions"><button class="secondary" onclick="closeModal()">Close</button></div>`)}
+function toggleSaved(key){let ids=get(key);if(ids.includes(currentVideo.id))ids=ids.filter(x=>x!==currentVideo.id);else ids.unshift(currentVideo.id);set(key,ids);render();alert(key==='liked'?'Updated liked videos.':'Updated Watch later.')}
+function videoMenu(id){currentVideo=sampleVideos.find(v=>v.id===id);openModal(`<h2>Video options</h2><button class="secondary" style="width:100%;margin:5px 0" onclick="toggleSaved('later');closeModal()">＋ Save to Watch later</button><button class="secondary" style="width:100%;margin:5px 0" onclick="shareVideo()">↗ Share</button><div class="modal-actions"><button class="secondary" onclick="closeModal()">Close</button></div>`)}
+function shareVideo(){if(navigator.share)navigator.share({title:currentVideo.title,url:location.href});else alert('Copy and share this page link: '+location.href)}
+function openModal(content){document.getElementById('modalContent').innerHTML=content;document.getElementById('modalBackdrop').classList.add('show')}
+function closeModal(){document.getElementById('modalBackdrop').classList.remove('show')}
+function openAccount(){let user=localStorage.getItem('it_user');openModal(`<h2>${user?'Your channel':'Sign in / Create your channel'}</h2><p class="meta">Create a local demo profile. Real accounts need secure server authentication.</p><input class="field" id="channelName" placeholder="Your name or channel name" value="${user?escapeHtml(user):''}"><input class="field" id="channelEmail" type="email" placeholder="Email address (demo only)"><div class="modal-actions"><button class="secondary" onclick="closeModal()">Cancel</button><button class="primary" onclick="saveAccount()">Continue</button></div>`)}
+function saveAccount(){let name=document.getElementById('channelName').value.trim();if(!name){alert('Please enter a channel name.');return}localStorage.setItem('it_user',name);document.getElementById('accountButton').textContent=name;document.getElementById('profileText').textContent='Welcome, '+name+'! Your demo channel is ready.';closeModal();showPage('you')}
+function openUpload(){openModal(`<h2>Upload a video</h2><p class="meta">Choose a video file to preview the upload form.</p><input class="field" id="uploadTitle" placeholder="Video title"><div class="upload-drop">＋<br><input type="file" id="videoFile" accept="video/*"><p class="smallnote">Demo only: this page does not upload or store the video online yet.</p></div><div class="modal-actions"><button class="secondary" onclick="closeModal()">Cancel</button><button class="primary" onclick="submitUpload()">Continue</button></div>`)}
+function submitUpload(){let title=document.getElementById('uploadTitle').value.trim();let file=document.getElementById('videoFile').files[0];if(!title||!file){alert('Add a title and choose a video file.');return}alert('Your upload form is working, but publishing requires a backend server and video storage.');closeModal()}
+document.getElementById('searchForm').addEventListener('submit',e=>{e.preventDefault();let q=document.getElementById('searchInput').value.trim().toLowerCase();let found=sampleVideos.filter(v=>(v.title+' '+v.channel+' '+v.category).toLowerCase().includes(q));showPage('home');document.getElementById('homeVideos').innerHTML=found.length?found.map(card).join(''):'<p class="meta">No matching sample videos found.</p>'});
+let savedUser=localStorage.getItem('it_user');if(savedUser)document.getElementById('accountButton').textContent=savedUser;
+render();
+</script>
+</body>
+</html>
